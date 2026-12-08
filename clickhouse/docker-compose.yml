@@ -1,6 +1,6 @@
 services:
   clickhouse:
-    image: clickhouse/clickhouse-server:26.11.12.3
+    image: clickhouse/clickhouse-server:26.11.13.2
     restart: unless-stopped
     networks:
       - acepanel-network
