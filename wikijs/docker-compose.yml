@@ -1,6 +1,6 @@
 services:
   wikijs:
-    image: requarks/wiki:3.8.1
+    image: requarks/wiki:3.9.0
     restart: unless-stopped
     depends_on:
       wikijs-postgres:
