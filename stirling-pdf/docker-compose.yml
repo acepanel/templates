@@ -1,6 +1,6 @@
 services:
   stirling-pdf:
-    image: stirlingtools/stirling-pdf:3.5.0
+    image: stirlingtools/stirling-pdf:3.6.0
     restart: unless-stopped
     networks:
       - acepanel-network
