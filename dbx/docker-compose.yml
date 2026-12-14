@@ -2,6 +2,7 @@ services:
   dbx:
     image: t8y2/dbx:0.6.80
     restart: unless-stopped
+    stop_grace_period: 90s
     ports:
       - ${DBX_PORT_HTTP}:4224
     extra_hosts:
@@ -10,6 +11,13 @@ services:
       DBX_PASSWORD: ${DBX_PASSWORD:?Set a DBX login password}
     volumes:
       - ./data:/app/data
+      - ./backups:/app/backups
+    healthcheck:
+      test: [ "CMD-SHELL", "bash -c '</dev/tcp/localhost/4224' || exit 1" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     networks:
       - acepanel-network
 networks:
