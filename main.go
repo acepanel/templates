@@ -139,6 +139,7 @@ func main() {
 	// Send templates in batches
 	client := resty.New()
 	totalBatches := (len(templates) + batchSize - 1) / batchSize
+	failed := 0
 
 	for i := 0; i < len(templates); i += batchSize {
 		end := i + batchSize
@@ -152,6 +153,7 @@ func main() {
 		jsonData, err := json.Marshal(batch)
 		if err != nil {
 			fmt.Printf("Error marshaling batch %d: %v\n", batchNum, err)
+			failed++
 			continue
 		}
 
@@ -165,6 +167,7 @@ func main() {
 
 		if err != nil {
 			fmt.Printf("Error sending batch %d: %v\n", batchNum, err)
+			failed++
 			continue
 		}
 
@@ -172,7 +175,13 @@ func main() {
 			fmt.Printf("Batch %d sent successfully (status: %d)\n", batchNum, resp.StatusCode())
 		} else {
 			fmt.Printf("Batch %d failed (status: %d): %s\n", batchNum, resp.StatusCode(), resp.String())
+			failed++
 		}
+	}
+
+	if failed > 0 {
+		fmt.Printf("\nImport finished with %d of %d batches failed\n", failed, totalBatches)
+		os.Exit(1)
 	}
 
 	fmt.Println("\nImport completed!")
