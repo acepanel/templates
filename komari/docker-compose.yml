@@ -1,0 +1,19 @@
+services:
+  komari:
+    image: ghcr.io/komari-monitor/komari:1.6.2
+    restart: unless-stopped
+    networks:
+      - acepanel-network
+    ports:
+      - ${KOMARI_PORT_HTTP}:25774
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: [ "CMD", "curl", "-fsSL", "-o", "/dev/null", "http://127.0.0.1:25774/" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+networks:
+  acepanel-network:
+    external: true
