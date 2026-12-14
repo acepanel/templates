@@ -9,7 +9,7 @@ description:
   en: Lightweight self-hosted server monitoring dashboard
   zh_CN: 轻量级自托管服务器监控面板
   zh_TW: 輕量級自架伺服器監控面板
-website: https://komari-monitor.github.io/komari-document/
+website: https://www.komari.wiki/
 architectures:
   - amd64
   - arm64
