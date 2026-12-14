@@ -1,0 +1,29 @@
+name:
+  en: DBX
+  zh_CN: DBX
+  zh_TW: DBX
+categories:
+  - tool
+description:
+  en: Web-based database client for MySQL, PostgreSQL, Redis, and more
+  zh_CN: 支持 MySQL、PostgreSQL、Redis 等数据库的网页管理工具
+  zh_TW: 支援 MySQL、PostgreSQL、Redis 等資料庫的網頁管理工具
+website: https://dbxio.com/
+architectures:
+  - amd64
+  - arm64
+environments:
+  DBX_PORT_HTTP:
+    description:
+      en: WebUI Port
+      zh_CN: 网页端口
+      zh_TW: 網頁連接埠
+    type: port
+    default: 4224
+  DBX_PASSWORD:
+    description:
+      en: WebUI Login Password
+      zh_CN: 网页登录密码
+      zh_TW: 網頁登入密碼
+    type: password
+    default:
