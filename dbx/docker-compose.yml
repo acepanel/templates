@@ -1,0 +1,17 @@
+services:
+  dbx:
+    image: t8y2/dbx:0.6.80
+    restart: unless-stopped
+    ports:
+      - ${DBX_PORT_HTTP}:4224
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DBX_PASSWORD: ${DBX_PASSWORD:?Set a DBX login password}
+    volumes:
+      - ./data:/app/data
+    networks:
+      - acepanel-network
+networks:
+  acepanel-network:
+    external: true
