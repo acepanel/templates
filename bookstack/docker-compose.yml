@@ -1,6 +1,6 @@
 services:
   bookstack:
-    image: linuxserver/bookstack:26.12.20261208
+    image: linuxserver/bookstack:26.12.20261215
     restart: unless-stopped
     depends_on:
       bookstack-mariadb:
