@@ -1,6 +1,6 @@
 services:
   certd:
-    image: greper/certd:1.47.2
+    image: greper/certd:1.48.0
     restart: unless-stopped
     networks:
       - acepanel-network
