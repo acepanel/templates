@@ -1,6 +1,6 @@
 services:
   halo:
-    image: halohub/halo-pro:2.27.4
+    image: halohub/halo-pro:2.28.0
     restart: unless-stopped
     networks:
       - acepanel-network
