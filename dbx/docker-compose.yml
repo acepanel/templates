@@ -1,6 +1,6 @@
 services:
   dbx:
-    image: t8y2/dbx:0.6.84
+    image: t8y2/dbx:0.6.85
     restart: unless-stopped
     stop_grace_period: 90s
     ports:
