@@ -1,6 +1,6 @@
 services:
   komari:
-    image: ghcr.io/komari-monitor/komari:1.7.0
+    image: ghcr.io/komari-monitor/komari:1.7.1
     restart: unless-stopped
     networks:
       - acepanel-network
